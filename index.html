@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-theme-preference="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (()=>{try{const s=localStorage.getItem('mpk-theme')||'system';const d=matchMedia('(prefers-color-scheme: dark)').matches;const t=s==='system'?(d?'dark':'light'):s;document.documentElement.dataset.theme=t;document.documentElement.dataset.themePreference=s}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Website resmi MPK SMAN 4 Kota Serang">
+  <meta name="theme-color" content="#061A3A" id="themeColor">
+  <title>MPK SMAN 4 Kota Serang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"><span class="ambient-orb orb-a"></span><span class="ambient-orb orb-b"></span><span class="ambient-orb orb-c"></span><span class="ambient-grid"></span><span class="ambient-noise"></span></div>
+  <div id="loader" class="loader"><div class="loader-ring"></div><span>MPK SMAN 4</span></div>
+  <header class="navbar" id="navbar">
+    <a href="#beranda" class="brand" id="brand"></a>
+    <div class="nav-tools">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" aria-pressed="false"><span id="themeIcon">☾</span><span class="theme-label" id="themeLabel">Gelap</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" onclick="window.toggleMPKMenu && window.toggleMPKMenu(event)">☰</button>
+    </div>
+    <nav id="navMenu"></nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-glow glow-1"></div><div class="hero-glow glow-2"></div>
+      <div class="hero-content reveal" id="heroContent"></div>
+      <div class="hero-visual reveal" id="heroVisual"></div>
+    </section>
+    <section class="stats section-dark" id="statsSection"><div class="stats-inner" id="statsGrid"></div></section>
+    <section class="section about" id="tentang"><div id="aboutContent"></div></section>
+    <section class="section leader section-light" id="ketua"><div id="leaderContent"></div></section>
+    <section class="section vision" id="visi"><div id="visionContent"></div></section>
+    <section class="section structure" id="struktur"><div id="structureContent"></div></section>
+    <section class="section members section-light" id="pengurus"><div id="membersContent"></div></section>
+    <section class="section aspirations" id="aspirasi"><div id="aspirationContent"></div></section>
+    <section class="section programs" id="program"><div id="programContent"></div></section>
+    <section class="section agenda" id="kegiatan"><div id="agendaContent"></div></section>
+    <section class="section gallery section-light" id="dokumentasi"><div id="galleryContent"></div></section>
+    <section class="section relation section-light" id="hubungan"><div id="relationContent"></div></section>
+    <section class="section faq" id="faq"><div id="faqContent"></div></section>
+  </main>
+
+  <footer id="kontak"><div id="footerContent"></div></footer>
+  <div class="modal" id="personModal" aria-hidden="true"><div class="modal-card"><button class="modal-close" data-close aria-label="Tutup">×</button><div id="personModalContent"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <button class="back-top" id="backTop" aria-label="Kembali ke atas">↑</button>
+
+  <script>document.write('<script src="config.js?v=' + Date.now() + '"><\/script>');</script>
+  <script src="script.js?v=10"></script>
+  <!-- loader failsafe: keeps the UI usable even if a non-critical script fails -->
+  <script>setTimeout(function(){var l=document.getElementById("loader");if(l){l.classList.add("hidden");l.setAttribute("aria-hidden","true");}},3000);</script>
+  <script>
+  /* FINAL FALLBACK: menu works even if a non-critical part of script.js fails. */
+  (function(){
+    var labels=[['Beranda','#beranda'],['Tentang Kami','#tentang'],['Struktur','#struktur'],['Visi & Misi','#visi'],['Program Kerja','#program'],['Aspirasi Siswa','#aspirasi'],['Kegiatan','#kegiatan'],['Dokumentasi','#dokumentasi'],['Kontak','#kontak']];
+    function setup(){
+      var btn=document.getElementById('menuToggle'), nav=document.getElementById('navMenu');
+      if(!btn||!nav) return;
+      if(!nav.children.length){
+        nav.innerHTML=labels.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>';}).join('');
+      }
+      window.toggleMPKMenu=function(ev){
+        if(ev){ev.preventDefault();ev.stopPropagation();}
+        var isOpen=nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded',String(isOpen));
+        btn.setAttribute('aria-label',isOpen?'Tutup menu':'Buka menu');
+        btn.textContent=isOpen?'×':'☰';
+        return false;
+      };
+      if(!btn.dataset.mpkFallbackBound){
+        btn.dataset.mpkFallbackBound='1';
+        btn.addEventListener('touchend',function(e){
+          e.preventDefault();
+          window.toggleMPKMenu(e);
+        },{passive:false});
+      }
+      nav.addEventListener('click',function(e){
+        var a=e.target.closest('a[href^="#"]');
+        if(!a) return;
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded','false');
+        btn.setAttribute('aria-label','Buka menu');
+        btn.textContent='☰';
+      });
+    }
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup); else setup();
+  })();
+  </script>
+</body>
+</html>
